@@ -1,0 +1,44 @@
+---
+title: "Quarterly Forecast Report"
+author: "Analytics Team"
+date: "2026-11-28"
+format:
+  html:
+    toc: true
+    embed-resources: false
+execute:
+  echo: true
+  warning: false
+jupyter: python3
+params:
+  region: "us-west"
+  warehouse_api_key: "sk-live-sample-quarto-token-99887766"
+---
+
+# Executive Summary
+
+This notebook summarizes regional revenue forecasts across quarters.
+
+```{python}
+#| label: load-data
+#| echo: true
+import pandas as pd
+from pathlib import Path
+
+df = pd.read_csv("/Users/analyst/data/quarterly.csv")
+print(df.head())
+```
+
+```{r}
+#| label: load-data
+#| warning: false
+library(ggplot2)
+library(dplyr)
+summary(cars)
+```
+
+```{python}
+#| label: model-fit
+import numpy as np
+score = np.mean([0.92, 0.94, 0.96])
+```

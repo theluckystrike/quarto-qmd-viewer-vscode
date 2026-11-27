@@ -1,0 +1,284 @@
+{
+  "name": "zovo-quarto-qmd-viewer",
+  "displayName": "Quarto QMD & Config Viewer",
+  "description": "Inspect .qmd notebooks and _quarto.yml configs offline: YAML frontmatter, code chunks, package imports and credential leak checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/quarto-qmd-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/quarto-qmd-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/quarto-qmd-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "quarto",
+    "qmd",
+    "rmarkdown",
+    "jupyter",
+    "data-science",
+    "notebook",
+    "yaml",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-quartoview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-quartoview.viewer",
+        "displayName": "Quarto QMD & Config Viewer",
+        "selector": [
+          { "filenamePattern": "*.qmd" },
+          { "filenamePattern": "_quarto.yml" },
+          { "filenamePattern": "_quarto.yaml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoQuartoview.openWith",
+        "title": "Open in Quarto QMD & Config Viewer",
+        "category": "Quarto QMD & Config Viewer",
+        "icon": "$(book)"
+      },
+      {
+        "command": "zovoQuartoview.openSample",
+        "title": "Open the Sample analysis.qmd",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.auditQuartoProject",
+        "title": "Audit Quarto QMD & config (Pro, 1 free try)",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.diffQuartoConfigs",
+        "title": "Compare two Quarto files (Pro, 1 free try)",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.exportQuartoInventory",
+        "title": "Export Quarto inventory (Pro, 1 free try)",
+        "category": "Quarto QMD & Config Viewer"
+      },
+      {
+        "command": "zovoQuartoview.zovoPro.auditQuartoProject",
+        "title": "Zovo Pro: Audit Quarto QMD & config"
+      },
+      {
+        "command": "zovoQuartoview.zovoPro.diffQuartoConfigs",
+        "title": "Zovo Pro: Compare two Quarto files"
+      },
+      {
+        "command": "zovoQuartoview.zovoPro.exportQuartoInventory",
+        "title": "Zovo Pro: Export Quarto inventory"
+      },
+      {
+        "command": "zovoQuartoview.zovoTitle.auditQuartoProject",
+        "title": "Zovo Pro: Audit Quarto QMD & config"
+      },
+      {
+        "command": "zovoQuartoview.zovoTitle.diffQuartoConfigs",
+        "title": "Zovo Pro: Compare two Quarto files"
+      },
+      {
+        "command": "zovoQuartoview.zovoTitle.exportQuartoInventory",
+        "title": "Zovo Pro: Export Quarto inventory"
+      },
+      {
+        "command": "zovoQuartoview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoQuartoview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoQuartoview.zovoTitle.auditQuartoProject",
+          "when": "activeCustomEditorId == 'zovo-quartoview.viewer' && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoQuartoview.zovoTitle.diffQuartoConfigs",
+          "when": "activeCustomEditorId == 'zovo-quartoview.viewer' && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoQuartoview.zovoTitle.exportQuartoInventory",
+          "when": "activeCustomEditorId == 'zovo-quartoview.viewer' && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoQuartoview.openWith",
+          "when": "resourceFilename =~ /(\\.qmd$|^_quarto\\.ya?ml$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoQuartoview.zovoPro.auditQuartoProject",
+          "when": "resourceFilename =~ /(\\.qmd$|^_quarto\\.ya?ml$)/i && !explorerResourceIsFolder && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoQuartoview.zovoPro.diffQuartoConfigs",
+          "when": "resourceFilename =~ /(\\.qmd$|^_quarto\\.ya?ml$)/i && !explorerResourceIsFolder && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoQuartoview.zovoPro.exportQuartoInventory",
+          "when": "resourceFilename =~ /(\\.qmd$|^_quarto\\.ya?ml$)/i && !explorerResourceIsFolder && config.zovoQuartoview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoQuartoview.auditQuartoProject", "when": "config.zovoQuartoview.showProTools" },
+        { "command": "zovoQuartoview.diffQuartoConfigs", "when": "config.zovoQuartoview.showProTools" },
+        { "command": "zovoQuartoview.exportQuartoInventory", "when": "config.zovoQuartoview.showProTools" },
+        { "command": "zovoQuartoview.zovoPro.auditQuartoProject", "when": "false" },
+        { "command": "zovoQuartoview.zovoPro.diffQuartoConfigs", "when": "false" },
+        { "command": "zovoQuartoview.zovoPro.exportQuartoInventory", "when": "false" },
+        { "command": "zovoQuartoview.zovoTitle.auditQuartoProject", "when": "false" },
+        { "command": "zovoQuartoview.zovoTitle.diffQuartoConfigs", "when": "false" },
+        { "command": "zovoQuartoview.zovoTitle.exportQuartoInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Quarto QMD & Config Viewer",
+      "properties": {
+        "zovoQuartoview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Quarto .qmd and _quarto.yml files up to this size open in Quarto QMD & Config Viewer."
+        },
+        "zovoQuartoview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed frontmatter keys, code chunks and config entries shown on one page."
+        },
+        "zovoQuartoview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Quarto audit, file diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoQuartoview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Quarto files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoQuartoview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.quartoview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoQuartoview.start",
+        "title": "Get started with Quarto QMD & Config Viewer",
+        "description": "Inspect .qmd notebooks and _quarto.yml configs offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Quarto .qmd or _quarto.yml file",
+            "description": "Click any .qmd, _quarto.yml or _quarto.yaml file in the Explorer, or run Open in Quarto QMD & Config Viewer.\n[Open the sample analysis.qmd](command:zovoQuartoview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Quarto analysis.qmd file open in the viewer showing YAML frontmatter, executable code chunks, package imports and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoQuartoview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
